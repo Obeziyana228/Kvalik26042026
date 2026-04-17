@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Kvalik26.Views.BalanceView"
+             Background="#F5F5F5">
+    <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Width="320" Spacing="10">
+            <TextBlock Text="Пополнение баланса"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,6"/>
+
+            <TextBlock x:Name="balanceText"
+                       FontSize="14"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,8"/>
+
+            <TextBlock Text="Сумма пополнения" FontSize="13"/>
+            <TextBox x:Name="amountBox" Watermark="Введите сумму" FontSize="13"/>
+
+            <TextBlock Text="Номер карты (16 цифр)" FontSize="13"/>
+            <TextBox x:Name="cardNumberBox" Watermark="0000 0000 0000 0000" FontSize="13" MaxLength="16"/>
+
+            <TextBlock Text="Срок действия" FontSize="13"/>
+            <TextBox x:Name="expiryBox" Watermark="ММ/ГГ" FontSize="13" MaxLength="5"/>
+
+            <TextBlock Text="CVV" FontSize="13"/>
+            <TextBox x:Name="cvvBox" PasswordChar="●" Watermark="CVV" FontSize="13" MaxLength="3"/>
+
+            <TextBlock x:Name="errorText"
+                       Foreground="Red"
+                       FontSize="12"
+                       IsVisible="False"
+                       TextWrapping="Wrap"/>
+
+            <TextBlock x:Name="successText"
+                       Foreground="Green"
+                       FontSize="12"
+                       IsVisible="False"
+                       TextWrapping="Wrap"/>
+
+            <Button x:Name="topUpButton"
+                    Content="Пополнить"
+                    HorizontalAlignment="Stretch"
+                    Click="TopUpButton_Click"
+                    Margin="0,6,0,0"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

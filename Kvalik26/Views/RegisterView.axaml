@@ -1,0 +1,48 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Kvalik26.Views.RegisterView"
+             Background="#F5F5F5">
+    <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Width="300" Spacing="8">
+            <TextBlock Text="Регистрация"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,10"/>
+
+            <TextBlock Text="Имя" FontSize="13"/>
+            <TextBox x:Name="firstNameBox" Watermark="Введите имя" FontSize="13"/>
+
+            <TextBlock Text="Фамилия" FontSize="13"/>
+            <TextBox x:Name="lastNameBox" Watermark="Введите фамилию" FontSize="13"/>
+
+            <TextBlock Text="Логин" FontSize="13"/>
+            <TextBox x:Name="loginBox" Watermark="Введите логин" FontSize="13"/>
+
+            <TextBlock Text="Пароль" FontSize="13"/>
+            <TextBox x:Name="passwordBox" PasswordChar="●" Watermark="Минимум 6 символов" FontSize="13"/>
+
+            <TextBlock Text="Подтверждение пароля" FontSize="13"/>
+            <TextBox x:Name="confirmPasswordBox" PasswordChar="●" Watermark="Повторите пароль" FontSize="13"/>
+
+            <TextBlock x:Name="errorText"
+                       Foreground="Red"
+                       FontSize="12"
+                       IsVisible="False"
+                       TextWrapping="Wrap"/>
+
+            <Button x:Name="registerButton"
+                    Content="Создать аккаунт"
+                    HorizontalAlignment="Stretch"
+                    Click="RegisterButton_Click"
+                    Margin="0,6,0,0"/>
+
+            <Button x:Name="backButton"
+                    Content="Назад"
+                    HorizontalAlignment="Stretch"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Click="BackButton_Click"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

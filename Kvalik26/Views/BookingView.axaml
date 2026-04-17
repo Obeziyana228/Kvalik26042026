@@ -1,0 +1,56 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Kvalik26.Views.BookingView"
+             Background="#F5F5F5">
+    <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel Width="340" Spacing="10">
+            <TextBlock Text="Запись на услугу"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       HorizontalAlignment="Center"
+                       Margin="0,0,0,6"/>
+
+            <TextBlock x:Name="serviceNameText" FontSize="14" FontWeight="SemiBold"/>
+            <TextBlock x:Name="servicePriceText" FontSize="13" Foreground="#555555"/>
+            <TextBlock x:Name="balanceText" FontSize="13" Foreground="#333333"/>
+
+            <TextBlock Text="Мастер" FontSize="13"/>
+            <ComboBox x:Name="masterCombo"
+                      HorizontalAlignment="Stretch"
+                      SelectionChanged="MasterCombo_SelectionChanged"/>
+
+            <TextBlock Text="Дата" FontSize="13"/>
+            <CalendarDatePicker x:Name="datePicker"
+                                HorizontalAlignment="Stretch"/>
+
+            <TextBlock Text="Время (ЧЧ:ММ)" FontSize="13"/>
+            <TextBox x:Name="timeBox"
+                     Watermark="Например: 14:30"
+                     FontSize="13"/>
+
+            <TextBlock x:Name="errorText"
+                       Foreground="Red"
+                       FontSize="12"
+                       IsVisible="False"
+                       TextWrapping="Wrap"/>
+
+            <TextBlock x:Name="successText"
+                       Foreground="Green"
+                       FontSize="12"
+                       IsVisible="False"
+                       TextWrapping="Wrap"/>
+
+            <Button x:Name="confirmButton"
+                    Content="Подтвердить запись"
+                    HorizontalAlignment="Stretch"
+                    Click="ConfirmButton_Click"
+                    Margin="0,6,0,0"/>
+
+            <Button Content="Назад"
+                    HorizontalAlignment="Stretch"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Click="BackButton_Click"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

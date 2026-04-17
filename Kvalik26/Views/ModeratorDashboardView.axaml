@@ -1,0 +1,167 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Kvalik26.Views.ModeratorDashboardView"
+             Background="#F5F5F5">
+    <TabControl Margin="8">
+        <!-- Вкладка Услуги -->
+        <TabItem Header="Услуги">
+            <Grid ColumnDefinitions="*,*" Margin="8">
+                <!-- Список услуг -->
+                <Grid Grid.Column="0" RowDefinitions="Auto,*,Auto" Margin="0,0,8,0">
+                    <TextBlock Grid.Row="0" Text="Список услуг"
+                               FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <ListBox Grid.Row="1"
+                             x:Name="servicesList"
+                             Background="Transparent"
+                             SelectionChanged="ServicesList_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Name}" FontSize="13" Padding="4,2"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="6" Margin="0,6,0,0">
+                        <Button Content="Добавить" Click="AddServiceButton_Click"/>
+                        <Button Content="Редактировать" Click="EditServiceButton_Click"/>
+                        <Button Content="Удалить" Click="DeleteServiceButton_Click" Foreground="Red"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Форма редактирования -->
+                <StackPanel Grid.Column="1" Spacing="8">
+                    <TextBlock x:Name="serviceFormTitle" Text="Новая услуга"
+                               FontSize="14" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <TextBlock Text="Название" FontSize="13"/>
+                    <TextBox x:Name="serviceNameBox" FontSize="13"/>
+                    <TextBlock Text="Описание" FontSize="13"/>
+                    <TextBox x:Name="serviceDescBox" AcceptsReturn="True" Height="60" FontSize="13"/>
+                    <TextBlock Text="Цена" FontSize="13"/>
+                    <TextBox x:Name="servicePriceBox" FontSize="13"/>
+                    <TextBlock Text="Категория" FontSize="13"/>
+                    <ComboBox x:Name="categoryCombo" HorizontalAlignment="Stretch" FontSize="13">
+                        <ComboBoxItem Content="Кастомизация"/>
+                        <ComboBoxItem Content="Создание косплея"/>
+                        <ComboBoxItem Content="Праздничные услуги"/>
+                    </ComboBox>
+                    <TextBlock Text="Коллекция" FontSize="13"/>
+                    <ComboBox x:Name="collectionCombo" HorizontalAlignment="Stretch" FontSize="13">
+                        <ComboBoxItem Content="Аниме"/>
+                        <ComboBoxItem Content="Новый год"/>
+                        <ComboBoxItem Content="Хэллоуин"/>
+                        <ComboBoxItem Content="Киберпанк"/>
+                        <ComboBoxItem Content="Нуар"/>
+                    </ComboBox>
+                    <TextBlock x:Name="serviceErrorText"
+                               Foreground="Red" FontSize="12" IsVisible="False"/>
+                    <TextBlock x:Name="serviceSuccessText"
+                               Foreground="Green" FontSize="12" IsVisible="False"/>
+                    <Button Content="Сохранить" Click="SaveServiceButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </TabItem>
+
+        <!-- Вкладка Мастера -->
+        <TabItem Header="Мастера">
+            <Grid ColumnDefinitions="*,*" Margin="8">
+                <Grid Grid.Column="0" RowDefinitions="Auto,*,Auto" Margin="0,0,8,0">
+                    <TextBlock Grid.Row="0" Text="Мастера"
+                               FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <ListBox Grid.Row="1"
+                             x:Name="mastersList"
+                             Background="Transparent"
+                             SelectionChanged="MastersList_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="4,2">
+                                    <TextBlock FontSize="13">
+                                        <Run Text="{Binding User.FirstName}"/>
+                                        <Run Text=" "/>
+                                        <Run Text="{Binding User.LastName}"/>
+                                    </TextBlock>
+                                    <TextBlock FontSize="11" Foreground="#777777"
+                                               Text="{Binding Qualification.Title}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <Button Grid.Row="2" Content="Повысить квалификацию"
+                            Click="PromoteMasterButton_Click" Margin="0,6,0,0" IsVisible="False"/>
+                </Grid>
+
+                <StackPanel Grid.Column="1" Spacing="8">
+                    <TextBlock Text="Услуги мастера"
+                               FontSize="14" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <ListBox x:Name="masterServicesList"
+                             Background="Transparent"
+                             Height="180">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Service.Name}" FontSize="13" Padding="4,2"/>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock Text="Привязать услугу:" FontSize="13"/>
+                    <ComboBox x:Name="serviceToBindCombo" HorizontalAlignment="Stretch" FontSize="13">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Name}" FontSize="13"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Button Content="Привязать" Click="BindServiceButton_Click"/>
+                        <Button Content="Отвязать выбранную" Click="UnbindServiceButton_Click"/>
+                    </StackPanel>
+                    <TextBlock x:Name="masterErrorText"
+                               Foreground="Red" FontSize="12" IsVisible="False"/>
+                    <TextBlock x:Name="masterSuccessText"
+                               Foreground="Green" FontSize="12" IsVisible="False"/>
+                </StackPanel>
+            </Grid>
+        </TabItem>
+
+        <!-- Вкладка Заявки -->
+        <TabItem Header="Заявки">
+            <Grid RowDefinitions="Auto,*,Auto" Margin="8">
+                <TextBlock Grid.Row="0" Text="Заявки на повышение квалификации"
+                           FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                <ListBox Grid.Row="1"
+                         x:Name="requestsList"
+                         Background="Transparent"
+                         SelectionChanged="RequestsList_SelectionChanged">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#FFFFFF" BorderBrush="#CCCCCC"
+                                    BorderThickness="1" Padding="8,6" Margin="0,3">
+                                <StackPanel Spacing="2">
+                                    <TextBlock FontSize="13">
+                                        <Run Text="{Binding Master.User.FirstName}"/>
+                                        <Run Text=" "/>
+                                        <Run Text="{Binding Master.User.LastName}"/>
+                                    </TextBlock>
+                                    <TextBlock FontSize="12" Foreground="#555555">
+                                        <Run Text="Статус: "/>
+                                        <Run Text="{Binding Status}"/>
+                                    </TextBlock>
+                                    <TextBlock FontSize="11" Foreground="#999999">
+                                        <Run Text="{Binding CreatedAt, StringFormat=\{0:dd.MM.yyyy\}}"/>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <StackPanel Grid.Row="2" Spacing="6" Margin="0,6,0,0">
+                    <TextBlock x:Name="requestErrorText"
+                               Foreground="Red" FontSize="12" IsVisible="False"/>
+                    <TextBlock x:Name="requestSuccessText"
+                               Foreground="Green" FontSize="12" IsVisible="False"/>
+                    <StackPanel Orientation="Horizontal" Spacing="6">
+                        <Button Content="Одобрить" Click="ApproveRequestButton_Click"/>
+                        <Button Content="Отклонить" Click="RejectRequestButton_Click" Foreground="Red"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </TabItem>
+    </TabControl>
+</UserControl>

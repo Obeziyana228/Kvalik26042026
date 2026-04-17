@@ -1,0 +1,62 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Kvalik26.Views.BookingsView"
+             Background="#F5F5F5">
+    <Grid RowDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Row="0"
+                   Text="Мои записи"
+                   FontSize="16"
+                   FontWeight="SemiBold"
+                   Margin="12,12,12,8"/>
+
+        <ListBox Grid.Row="1"
+                 x:Name="bookingsList"
+                 Margin="8,0,8,8"
+                 Background="Transparent">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="#FFFFFF"
+                            BorderBrush="#CCCCCC"
+                            BorderThickness="1"
+                            Padding="10,8"
+                            Margin="0,3">
+                        <StackPanel Spacing="3">
+                            <TextBlock FontSize="13" FontWeight="SemiBold"
+                                       Text="{Binding Service.Name}"/>
+                            <TextBlock FontSize="12" Foreground="#555555">
+                                <Run Text="Дата: "/>
+                                <Run Text="{Binding ScheduledAt, StringFormat=\{0:dd.MM.yyyy HH:mm\}}"/>
+                            </TextBlock>
+                            <TextBlock FontSize="12" Foreground="#555555">
+                                <Run Text="Мастер: "/>
+                                <Run Text="{Binding Master.User.FirstName}"/>
+                                <Run Text=" "/>
+                                <Run Text="{Binding Master.User.LastName}"/>
+                            </TextBlock>
+                            <TextBlock FontSize="12">
+                                <Run Text="Цена: "/>
+                                <Run Text="{Binding Service.Price}"/>
+                                <Run Text=" руб."/>
+                            </TextBlock>
+                            <TextBlock FontSize="12">
+                                <Run Text="Статус: "/>
+                                <Run Text="{Binding Status}"/>
+                            </TextBlock>
+                            <Button Content="Отменить и вернуть деньги"
+                                    Tag="{Binding}"
+                                    Click="CancelButton_Click"
+                                    Foreground="Red"
+                                    Background="Transparent"
+                                    FontSize="12"
+                                    Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="2" Margin="12,0,12,8">
+            <TextBlock x:Name="statusText" FontSize="12" Foreground="Green" IsVisible="False"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,95 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Kvalik26.Views.AdminDashboardView"
+             Background="#F5F5F5">
+    <TabControl Margin="8">
+        <!-- Вкладка Пользователи -->
+        <TabItem Header="Пользователи">
+            <Grid ColumnDefinitions="*,*" Margin="8">
+                <Grid Grid.Column="0" RowDefinitions="Auto,*,Auto" Margin="0,0,8,0">
+                    <TextBlock Grid.Row="0" Text="Пользователи"
+                               FontSize="14" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <ListBox Grid.Row="1"
+                             x:Name="usersList"
+                             Background="Transparent"
+                             SelectionChanged="UsersList_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel Margin="4,2">
+                                    <TextBlock FontSize="13">
+                                        <Run Text="{Binding FirstName}"/>
+                                        <Run Text=" "/>
+                                        <Run Text="{Binding LastName}"/>
+                                    </TextBlock>
+                                    <TextBlock FontSize="11" Foreground="#777777">
+                                        <Run Text="{Binding Login}"/>
+                                        <Run Text=" — "/>
+                                        <Run Text="{Binding Role.Name}"/>
+                                    </TextBlock>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="6" Margin="0,6,0,0">
+                        <Button Content="Редактировать" Click="EditUserButton_Click"/>
+                        <Button Content="Удалить" Click="DeleteUserButton_Click" Foreground="Red"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Форма редактирования пользователя -->
+                <StackPanel Grid.Column="1" Spacing="8">
+                    <TextBlock x:Name="userFormTitle" Text="Редактировать пользователя"
+                               FontSize="14" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                    <TextBlock Text="Имя" FontSize="13"/>
+                    <TextBox x:Name="editFirstNameBox" FontSize="13"/>
+                    <TextBlock Text="Фамилия" FontSize="13"/>
+                    <TextBox x:Name="editLastNameBox" FontSize="13"/>
+                    <TextBlock Text="Логин" FontSize="13"/>
+                    <TextBox x:Name="editLoginBox" FontSize="13"/>
+                    <TextBlock x:Name="userErrorText"
+                               Foreground="Red" FontSize="12" IsVisible="False"/>
+                    <TextBlock x:Name="userSuccessText"
+                               Foreground="Green" FontSize="12" IsVisible="False"/>
+                    <Button Content="Сохранить" Click="SaveUserButton_Click"/>
+                </StackPanel>
+            </Grid>
+        </TabItem>
+
+        <!-- Вкладка Сотрудники -->
+        <TabItem Header="Сотрудники">
+            <StackPanel Margin="12" Spacing="10" MaxWidth="360">
+                <TextBlock Text="Добавить сотрудника"
+                           FontSize="16" FontWeight="SemiBold" Margin="0,0,0,6"/>
+
+                <TextBlock Text="Имя" FontSize="13"/>
+                <TextBox x:Name="staffFirstNameBox" Watermark="Имя" FontSize="13"/>
+
+                <TextBlock Text="Фамилия" FontSize="13"/>
+                <TextBox x:Name="staffLastNameBox" Watermark="Фамилия" FontSize="13"/>
+
+                <TextBlock Text="Логин" FontSize="13"/>
+                <TextBox x:Name="staffLoginBox" Watermark="Логин" FontSize="13"/>
+
+                <TextBlock Text="Пароль" FontSize="13"/>
+                <TextBox x:Name="staffPasswordBox" PasswordChar="●" Watermark="Пароль" FontSize="13"/>
+
+                <TextBlock Text="Роль" FontSize="13"/>
+                <ComboBox x:Name="staffRoleCombo" HorizontalAlignment="Stretch">
+                    <ComboBoxItem Content="master"/>
+                    <ComboBoxItem Content="moderator"/>
+                    <ComboBoxItem Content="admin"/>
+                </ComboBox>
+
+                <TextBlock x:Name="staffErrorText"
+                           Foreground="Red" FontSize="12" IsVisible="False" TextWrapping="Wrap"/>
+                <TextBlock x:Name="staffSuccessText"
+                           Foreground="Green" FontSize="12" IsVisible="False" TextWrapping="Wrap"/>
+
+                <Button Content="Добавить сотрудника"
+                        HorizontalAlignment="Stretch"
+                        Click="AddStaffButton_Click"
+                        Margin="0,6,0,0"/>
+            </StackPanel>
+        </TabItem>
+    </TabControl>
+</UserControl>

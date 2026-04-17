@@ -1,0 +1,100 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Kvalik26.Views.MasterDashboardView"
+             Background="#F5F5F5">
+    <Grid RowDefinitions="Auto,*" Margin="12">
+        <!-- Заголовок и квалификация -->
+        <StackPanel Grid.Row="0" Spacing="6" Margin="0,0,0,10">
+            <TextBlock Text="Панель мастера" FontSize="18" FontWeight="SemiBold"/>
+            <TextBlock x:Name="qualificationText" FontSize="13" Foreground="#555555"/>
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button x:Name="submitRequestButton"
+                        Content="Подать заявку на повышение квалификации"
+                        Click="SubmitRequestButton_Click"/>
+                <TextBlock x:Name="requestStatusText"
+                           VerticalAlignment="Center" FontSize="12" Foreground="#555555"/>
+            </StackPanel>
+            <TextBlock x:Name="errorText" Foreground="Red" FontSize="12" IsVisible="False"/>
+        </StackPanel>
+
+        <TabControl Grid.Row="1">
+            <!-- Вкладка: Мои записи -->
+            <TabItem Header="Мои записи">
+                <ListBox x:Name="bookingsList" Background="Transparent" Margin="0,8,0,0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="#FFFFFF" BorderBrush="#CCCCCC"
+                                    BorderThickness="1" Padding="10,8" Margin="0,3">
+                                <StackPanel Spacing="3">
+                                    <TextBlock FontSize="13" FontWeight="SemiBold"
+                                               Text="{Binding Service.Name}"/>
+                                    <TextBlock FontSize="12" Foreground="#555555">
+                                        <Run Text="Стоимость: "/>
+                                        <Run Text="{Binding Service.Price}"/>
+                                        <Run Text=" руб."/>
+                                    </TextBlock>
+                                    <TextBlock FontSize="12" Foreground="#555555">
+                                        <Run Text="Клиент: "/>
+                                        <Run Text="{Binding User.FirstName}"/>
+                                        <Run Text=" "/>
+                                        <Run Text="{Binding User.LastName}"/>
+                                    </TextBlock>
+                                    <TextBlock FontSize="12" Foreground="#555555">
+                                        <Run Text="Дата: "/>
+                                        <Run Text="{Binding ScheduledAt, StringFormat=\{0:dd.MM.yyyy HH:mm\}}"/>
+                                    </TextBlock>
+                                    <TextBlock FontSize="12">
+                                        <Run Text="Статус: "/>
+                                        <Run Text="{Binding Status}"/>
+                                    </TextBlock>
+                                    <StackPanel Orientation="Horizontal" Spacing="6" Margin="0,4,0,0">
+                                        <Button Content="Завершить"
+                                                Tag="{Binding}"
+                                                Click="CompleteBookingButton_Click"
+                                                Foreground="Green"
+                                                Background="Transparent"
+                                                FontSize="12"/>
+                                        <Button Content="Отменить (возврат клиенту)"
+                                                Tag="{Binding}"
+                                                Click="CancelBookingButton_Click"
+                                                Foreground="Red"
+                                                Background="Transparent"
+                                                FontSize="12"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </TabItem>
+
+            <!-- Вкладка: Отзывы обо мне -->
+            <TabItem Header="Отзывы обо мне">
+                <Grid RowDefinitions="Auto,*" Margin="0,8,0,0">
+                    <TextBlock Grid.Row="0" x:Name="masterAvgRatingText"
+                               FontSize="13" Foreground="#555555" Margin="0,0,0,6"/>
+                    <ListBox Grid.Row="1" x:Name="masterReviewsList" Background="Transparent">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#FFFFFF" BorderBrush="#CCCCCC"
+                                        BorderThickness="1" Padding="8,6" Margin="0,3">
+                                    <StackPanel Spacing="2">
+                                        <TextBlock FontSize="12" FontWeight="SemiBold">
+                                            <Run Text="Оценка: "/>
+                                            <Run Text="{Binding Rating}"/>
+                                            <Run Text="/5"/>
+                                        </TextBlock>
+                                        <TextBlock Text="{Binding Comment}" FontSize="12" TextWrapping="Wrap"/>
+                                        <TextBlock FontSize="11" Foreground="#999999">
+                                            <Run Text="{Binding CreatedAt, StringFormat=\{0:dd.MM.yyyy\}}"/>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</UserControl>

@@ -1,0 +1,84 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Kvalik26.Views.CatalogView"
+             Background="#F5F5F5">
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Вкладки категорий -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="8,8,8,4" Spacing="6">
+            <Button x:Name="customButton"   Content="Кастом"    Click="CustomButton_Click"/>
+            <Button x:Name="cosplayButton"  Content="Косплей"   Click="CosplayButton_Click"/>
+            <Button x:Name="holidayButton"  Content="Праздники" Click="HolidayButton_Click"/>
+            <Button x:Name="allButton"      Content="Все"       Click="AllButton_Click"/>
+        </StackPanel>
+
+        <!-- Список карточек -->
+        <ScrollViewer Grid.Row="1">
+            <ItemsControl x:Name="servicesList" Margin="8,0">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="#FFFFFF"
+                                BorderBrush="#CCCCCC"
+                                BorderThickness="1"
+                                Margin="0,4"
+                                Padding="6">
+                            <Grid ColumnDefinitions="130,*">
+                                <!-- Фото -->
+                                <Border Grid.Column="0"
+                                        Width="120" Height="90"
+                                        Background="#EBEBEB"
+                                        VerticalAlignment="Top">
+                                    <Panel>
+                                        <Image Source="{Binding Image}"
+                                               Width="120" Height="90"
+                                               Stretch="UniformToFill"
+                                               IsVisible="{Binding Image, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+                                        <TextBlock Text="Нет фото"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   Foreground="#999999"
+                                                   FontSize="11"
+                                                   IsVisible="{Binding Image, Converter={x:Static ObjectConverters.IsNull}}"/>
+                                    </Panel>
+                                </Border>
+
+                                <!-- Информация -->
+                                <StackPanel Grid.Column="1" Margin="8,0,0,0" Spacing="3">
+                                    <TextBlock Text="{Binding Service.Name}"
+                                               FontWeight="SemiBold"
+                                               FontSize="13"
+                                               TextWrapping="Wrap"/>
+                                    <TextBlock Text="{Binding Service.Description}"
+                                               FontSize="11"
+                                               Foreground="#555555"
+                                               TextWrapping="Wrap"/>
+                                    <TextBlock FontSize="12">
+                                        <Run Text="Цена: "/>
+                                        <Run Text="{Binding Service.Price}"/>
+                                        <Run Text=" руб."/>
+                                    </TextBlock>
+                                    <TextBlock FontSize="11" Foreground="#777777">
+                                        <Run Text="Обновлено: "/>
+                                        <Run Text="{Binding Service.UpdatedAt, StringFormat=\{0:dd.MM.yyyy\}}"/>
+                                    </TextBlock>
+                                    <Button Content="Записаться"
+                                            Tag="{Binding Service}"
+                                            Click="BookButton_Click"
+                                            Margin="0,4,0,0"
+                                            FontSize="12"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Пагинация -->
+        <TextBlock x:Name="paginationText"
+                   Grid.Row="2"
+                   HorizontalAlignment="Right"
+                   Margin="0,4,12,8"
+                   FontSize="12"
+                   Foreground="#555555"/>
+    </Grid>
+</UserControl>

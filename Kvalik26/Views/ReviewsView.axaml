@@ -1,0 +1,104 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Kvalik26.Views.ReviewsView"
+             Background="#F5F5F5">
+    <Grid ColumnDefinitions="*,*" Margin="12">
+        <!-- Форма отзыва -->
+        <StackPanel Grid.Column="0" Spacing="8" Margin="0,0,8,0">
+            <TextBlock Text="Оставить отзыв"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,6"/>
+
+            <TextBlock Text="Тип отзыва" FontSize="13"/>
+            <ComboBox x:Name="reviewTypeCombo"
+                      HorizontalAlignment="Stretch"
+                      SelectionChanged="ReviewTypeCombo_SelectionChanged">
+                <ComboBoxItem Content="Услуга"/>
+                <ComboBoxItem Content="Мастер"/>
+            </ComboBox>
+
+            <TextBlock Text="Выберите услугу/мастера" FontSize="13"/>
+            <ComboBox x:Name="targetCombo" HorizontalAlignment="Stretch"/>
+
+            <TextBlock Text="Оценка (1-5)" FontSize="13"/>
+            <Slider x:Name="ratingSlider"
+                    Minimum="1" Maximum="5"
+                    Value="3"
+                    TickFrequency="1"
+                    IsSnapToTickEnabled="True"/>
+            <TextBlock FontSize="12" Foreground="#555555">
+                <Run Text="Оценка: "/>
+                <Run Text="{Binding #ratingSlider.Value, StringFormat=\{0:0\}}"/>
+            </TextBlock>
+
+            <TextBlock Text="Комментарий" FontSize="13"/>
+            <TextBox x:Name="commentBox"
+                     Watermark="Ваш отзыв..."
+                     AcceptsReturn="True"
+                     Height="80"
+                     FontSize="13"/>
+
+            <TextBlock x:Name="errorText"
+                       Foreground="Red"
+                       FontSize="12"
+                       IsVisible="False"
+                       TextWrapping="Wrap"/>
+
+            <TextBlock x:Name="successText"
+                       Foreground="Green"
+                       FontSize="12"
+                       IsVisible="False"
+                       TextWrapping="Wrap"/>
+
+            <Button x:Name="submitButton"
+                    Content="Отправить отзыв"
+                    HorizontalAlignment="Stretch"
+                    Click="SubmitButton_Click"
+                    Margin="0,6,0,0"/>
+        </StackPanel>
+
+        <!-- Список отзывов -->
+        <Grid Grid.Column="1" RowDefinitions="Auto,Auto,*">
+            <TextBlock Grid.Row="0"
+                       Text="Отзывы"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       Margin="0,0,0,4"/>
+
+            <TextBlock Grid.Row="1"
+                       x:Name="avgRatingText"
+                       FontSize="13"
+                       Foreground="#555555"
+                       Margin="0,0,0,6"/>
+
+            <ListBox Grid.Row="2"
+                     x:Name="reviewsList"
+                     Background="Transparent">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="#FFFFFF"
+                                BorderBrush="#CCCCCC"
+                                BorderThickness="1"
+                                Padding="8,6"
+                                Margin="0,3">
+                            <StackPanel Spacing="2">
+                                <TextBlock FontSize="12" FontWeight="SemiBold">
+                                    <Run Text="Оценка: "/>
+                                    <Run Text="{Binding Rating}"/>
+                                    <Run Text="/5"/>
+                                </TextBlock>
+                                <TextBlock Text="{Binding Comment}"
+                                           FontSize="12"
+                                           TextWrapping="Wrap"/>
+                                <TextBlock FontSize="11" Foreground="#999999">
+                                    <Run Text="{Binding CreatedAt, StringFormat=\{0:dd.MM.yyyy\}}"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+        </Grid>
+    </Grid>
+</UserControl>
